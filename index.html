@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Fennir Agency — Portfolio | 365+ verkkosivua</title>
+<meta name="description" content="El Fennir Agency — Modernit verkkosivut yrityksille. 365+ toimitettua projektia. Ravintolat, autokorjaamot, kauneushoitolat, rakentaminen ja paljon muuta.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#6366f1;--accent:#818cf8;--bg:#06060b;--surface:#0c0c15;--text:#f0f0f8;--muted:#b0b0c8;--border:rgba(255,255,255,.06)}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.7;overflow-x:hidden}
+a{color:var(--primary);text-decoration:none}
+::selection{background:var(--primary);color:#fff}
+.preloader{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;transition:opacity .6s,visibility .6s}
+.preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-icon{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff;animation:pulse 1.2s infinite}
+.preloader-bar{width:120px;height:2px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.preloader-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:4px;animation:loadbar 1.5s ease-out forwards}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.7}}
+@keyframes loadbar{0%{width:0}100%{width:100%}}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 24px;background:rgba(6,6,11,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:72px}
+.nav-logo{font-weight:800;font-size:20px;color:#fff;display:flex;align-items:center;gap:12px}
+.nav-logo-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:linear-gradient(135deg,var(--primary),var(--accent))!important;color:#fff!important;padding:10px 24px;border-radius:50px;font-weight:600;font-size:13px}
+.hero{min-height:70vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:72px}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none}
+.hero-orb-1{width:600px;height:600px;background:var(--primary);opacity:.06;top:-20%;right:-10%;animation:orbFloat 20s ease-in-out infinite}
+.hero-orb-2{width:400px;height:400px;background:#f59e0b;opacity:.04;bottom:-10%;left:-10%;animation:orbFloat 25s ease-in-out infinite reverse}
+@keyframes orbFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-40px)}}
+.hero-content{max-width:1200px;margin:0 auto;padding:80px 24px 60px;position:relative;z-index:2;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:8px 20px;border-radius:50px;font-size:.82rem;color:var(--accent);margin-bottom:24px;font-weight:600}
+.hero-badge .dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite}
+h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.1;font-weight:800;margin-bottom:20px;letter-spacing:-.03em;color:#fff}
+h1 span{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.15rem;color:var(--muted);margin-bottom:36px;max-width:700px;margin-left:auto;margin-right:auto}
+.hero-stats{display:flex;gap:48px;justify-content:center;margin-top:48px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat .num{font-size:2.8rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat .label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;padding:16px 32px;border-radius:50px;font-weight:700;font-size:1rem;transition:all .2s;border:none;cursor:pointer}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(99,102,241,.3)}
+
+/* Filter tabs */
+.filter-bar{max-width:1200px;margin:0 auto;padding:0 24px 32px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.filter-btn{padding:10px 24px;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:.9rem;cursor:pointer;transition:all .3s;font-weight:500}
+.filter-btn:hover,.filter-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.filter-count{font-size:.75rem;opacity:.7;margin-left:4px}
+
+/* Portfolio grid */
+.portfolio-section{padding:40px 24px 100px}
+.portfolio-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.portfolio-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .3s;cursor:pointer;position:relative}
+.portfolio-card:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.card-preview{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--surface),var(--bg));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-preview iframe{width:200%;height:200%;border:none;transform:scale(.5);transform-origin:top left;pointer-events:none}
+.card-overlay{position:absolute;inset:0;background:rgba(6,6,11,.4);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.portfolio-card:hover .card-overlay{opacity:1}
+.card-overlay span{background:var(--primary);color:#fff;padding:10px 24px;border-radius:50px;font-weight:600;font-size:.9rem}
+.card-info{padding:16px 20px}
+.card-info h3{font-size:1rem;font-weight:700;color:#fff;margin-bottom:4px}
+.card-info .card-meta{font-size:.82rem;color:var(--muted);display:flex;gap:12px}
+.card-tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:600;background:rgba(99,102,241,.15);color:var(--accent)}
+
+/* CTA */
+.cta{text-align:center;padding:80px 24px;background:linear-gradient(135deg,rgba(99,102,241,.1),var(--bg))}
+.cta h2{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:#fff;margin-bottom:16px}
+.cta p{color:var(--muted);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;color:var(--text);padding:16px 32px;border-radius:50px;font-weight:600;border:1px solid var(--border);transition:all .2s}
+.btn-secondary:hover{border-color:var(--primary);color:#fff}
+
+footer{background:var(--surface);border-top:1px solid var(--border);padding:48px 24px;text-align:center}
+footer p{color:var(--muted);font-size:.85rem}
+
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero-stats{gap:24px}
+  .stat .num{font-size:2rem}
+  .portfolio-grid{grid-template-columns:1fr}
+  .filter-bar{gap:8px}
+  .filter-btn{padding:8px 16px;font-size:.8rem}
+}
+</style>
+</head>
+<body>
+<div class="preloader" id="preloader"><div class="preloader-icon">EF</div><div class="preloader-bar"><span></span></div></div>
+
+<nav><div class="nav-inner">
+  <div class="nav-logo"><div class="nav-logo-icon">EF</div><span>El Fennir</span></div>
+  <div class="nav-links">
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Yhteystiedot</a>
+    <a href="https://elfennir.com" target="_blank">elfennir.com</a>
+    <a href="mailto:yassin@elfennir.com" class="nav-cta">Ota yhteytta</a>
+  </div>
+</div></nav>
+
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div><div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Vapaana uusille projekteille</div>
+    <h1>365+ <span>verkkosivua</span> toimitettuna</h1>
+    <p>Modernit, nopeat ja hakukoneoptimoidut verkkosivut yrityksille. Ravintoloista autokorjaamoihin, kauneushoitoloista rakennusfirmoihin.</p>
+    <a href="mailto:yassin@elfennir.com" class="btn-primary">Pyydä tarjous</a>
+    <div class="hero-stats">
+      <div class="stat"><div class="num" id="counter1">365</div><div class="label">Toimitettua sivustoa</div></div>
+      <div class="stat"><div class="num">7+</div><div class="label">Toimialaa</div></div>
+      <div class="stat"><div class="num">48h</div><div class="label">Toimitusaika</div></div>
+      <div class="stat"><div class="num">100%</div><div class="label">Tyytyvaisia asiakkaita</div></div>
+    </div>
+  </div>
+</section>
+
+<div id="portfolio">
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">Kaikki<span class="filter-count" id="count-all"></span></button>
+    <button class="filter-btn" data-filter="ravintola">Ravintolat<span class="filter-count" id="count-ravintola"></span></button>
+    <button class="filter-btn" data-filter="auto">Autokorjaamot<span class="filter-count" id="count-auto"></span></button>
+    <button class="filter-btn" data-filter="beauty">Kauneushoitolat<span class="filter-count" id="count-beauty"></span></button>
+    <button class="filter-btn" data-filter="hair">Parturit<span class="filter-count" id="count-hair"></span></button>
+    <button class="filter-btn" data-filter="construction">Rakentaminen<span class="filter-count" id="count-construction"></span></button>
+    <button class="filter-btn" data-filter="health">Terveys<span class="filter-count" id="count-health"></span></button>
+    <button class="filter-btn" data-filter="other">Muut<span class="filter-count" id="count-other"></span></button>
+  </div>
+  <section class="portfolio-section">
+    <div class="portfolio-grid" id="grid"></div>
+  </section>
+</div>
+
+<section class="cta reveal" id="contact">
+  <h2>Haluatko samanlaisen sivuston?</h2>
+  <p>Ota yhteytta ja kerro tarpeistasi. Saat tarjouksen 24 tunnin sisalla ja valmiin sivuston 48 tunnissa.</p>
+  <div class="cta-btns">
+    <a href="mailto:yassin@elfennir.com" class="btn-primary">yassin@elfennir.com</a>
+    <a href="https://elfennir.com" target="_blank" class="btn-secondary">elfennir.com</a>
+  </div>
+</section>
+
+<footer>
+  <p>El Fennir Agency — Helsinki, Finland</p>
+  <p style="margin-top:8px;font-size:.75rem;color:rgba(255,255,255,.3)">elfennir.com</p>
+</footer>
+
+<script>
+const sites = [{"slug":"kipkap-team","name":"Kipkap Team","color":"#6366f1"},{"slug":"golden-eye-tattoo","name":"Golden Eye Tattoo","color":"#6366f1"},{"slug":"atoy-autohuolto-oulu-limingantulli","name":"Atoy Autohuolto Oulu Limingantulli","color":"#2563eb"},{"slug":"autoklinikka-merkkihuolto-alppila","name":"Autoklinikka Merkkihuolto Alppila","color":"#2563eb"},{"slug":"atoy-autohuolto-oulu-alppila","name":"Atoy Autohuolto Oulu Alppila","color":"#2563eb"},{"slug":"rakennus-koodi-kylpyhuoneremontit","name":"Rakennus Koodi Kylpyhuoneremontit","color":"#d97706"},{"slug":"autokorjaamo-vepsalainen","name":"Autokorjaamo Vepsalainen","color":"#2563eb"},{"slug":"atoy-autohuolto-varisto","name":"Atoy Autohuolto Varisto","color":"#2563eb"},{"slug":"arttu-makela-kiinteistopalvelu","name":"Arttu Makela Kiinteistopalvelu","color":"#d97706"},{"slug":"espoon-keskuksen-fysioterapia","name":"Espoon Keskuksen Fysioterapia","color":"#059669"},{"slug":"bei-fang-dong-bei-hu","name":"Bei Fang Dong Bei Hu","color":"#6366f1"},{"slug":"fysiopalvelu-vahaaho","name":"Fysiopalvelu Vahaaho","color":"#059669"},{"slug":"fysiora","name":"Fysiora","color":"#059669"},{"slug":"hammasklinikka-kruunu","name":"Hammasklinikka Kruunu","color":"#059669"},{"slug":"hameentien-autopalvelu-oy","name":"Hameentien Autopalvelu Oy","color":"#2563eb"},{"slug":"bjornholm-services-oy","name":"Bjornholm Services Oy","color":"#6366f1"},{"slug":"espoon-hieronta","name":"Espoon Hieronta","color":"#059669"},{"slug":"fitnesspalatsi-kuntokeskus","name":"Fitnesspalatsi Kuntokeskus","color":"#db2777"},{"slug":"bjornholm-services-oy-oulunportti","name":"Bjornholm Services Oy Oulunportti","color":"#6366f1"},{"slug":"hairlekiini-jyvaskyla","name":"Hairlekiini Jyvaskyla","color":"#8b5cf6"},{"slug":"emoi-ravintola","name":"Emoi Ravintola","color":"#b91c1c"},{"slug":"kahdeksas-aisti","name":"Kahdeksas Aisti","color":"#6366f1"},{"slug":"hiushuone-huvikumpu","name":"Hiushuone Huvikumpu","color":"#6366f1"},{"slug":"lounasravintola-naakka","name":"Lounasravintola Naakka","color":"#b91c1c"},{"slug":"kauneushuone-hovi","name":"Kauneushuone Hovi","color":"#db2777"},{"slug":"beauty-spot-kauneushoitola","name":"Beauty Spot Kauneushoitola","color":"#db2777"},{"slug":"autosky-oy","name":"Autosky Oy","color":"#2563eb"},{"slug":"kauneushoitola-desir-e","name":"Kauneushoitola Desir E","color":"#db2777"},{"slug":"blosius-kylpyhuoneremontit-oy","name":"Blosius Kylpyhuoneremontit Oy","color":"#6366f1"},{"slug":"gym08-2-0","name":"Gym08 2 0","color":"#059669"},{"slug":"beyondenglish-education","name":"Beyondenglish Education","color":"#6366f1"},{"slug":"kauneuspiste-merike","name":"Kauneuspiste Merike","color":"#db2777"},{"slug":"korento-drone","name":"Korento Drone","color":"#6366f1"},{"slug":"kauneushoitola-benjamiina","name":"Kauneushoitola Benjamiina","color":"#db2777"},{"slug":"into-hyvinvointi","name":"Into Hyvinvointi","color":"#6366f1"},{"slug":"hiustalo-tampere","name":"Hiustalo Tampere","color":"#8b5cf6"},{"slug":"kauneushoitola-andzinska","name":"Kauneushoitola Andzinska","color":"#db2777"},{"slug":"ad-autokorjaamo-jarrupoljin-oy","name":"Ad Autokorjaamo Jarrupoljin Oy","color":"#2563eb"},{"slug":"lekker-61","name":"Lekker 61","color":"#6366f1"},{"slug":"studio-kupu","name":"Studio Kupu","color":"#db2777"},{"slug":"jyvaskylan-rakennusteam-oy","name":"Jyvaskylan Rakennusteam Oy","color":"#d97706"},{"slug":"ravintola-vuolu","name":"Ravintola Vuolu","color":"#b91c1c"},{"slug":"manse-ink-tattoo-piercing-studio","name":"Manse Ink Tattoo Piercing Studio","color":"#db2777"},{"slug":"s-autohuolto-oy","name":"S Autohuolto Oy","color":"#2563eb"},{"slug":"p-m-corner","name":"P M Corner","color":"#6366f1"},{"slug":"parturi-kampaamo-opaali","name":"Parturi Kampaamo Opaali","color":"#8b5cf6"},{"slug":"salon-beauty-by-eeva","name":"Salon Beauty By Eeva","color":"#db2777"},{"slug":"arctio-oy","name":"Arctio Oy","color":"#6366f1"},{"slug":"askiston-autokorjaamo-oy","name":"Askiston Autokorjaamo Oy","color":"#2563eb"},{"slug":"remontti-vantaa-ukt-yhtiot-oy","name":"Remontti Vantaa Ukt Yhtiot Oy","color":"#d97706"},{"slug":"beauty-grace-kauneushoitola","name":"Beauty Grace Kauneushoitola","color":"#db2777"},{"slug":"la-muerte-ink-tattoo-studio","name":"La Muerte Ink Tattoo Studio","color":"#db2777"},{"slug":"kauneushoitola-l-beauty","name":"Kauneushoitola L Beauty","color":"#db2777"},{"slug":"salon-amelie","name":"Salon Amelie","color":"#db2777"},{"slug":"parturi-kampaamo-heli","name":"Parturi Kampaamo Heli","color":"#8b5cf6"},{"slug":"parturi-kampaamo-kutri-fix","name":"Parturi Kampaamo Kutri Fix","color":"#8b5cf6"},{"slug":"parempi-buugi","name":"Parempi Buugi","color":"#6366f1"},{"slug":"ll-beauty","name":"Ll Beauty","color":"#db2777"},{"slug":"hairlekiini-rinteenkulma","name":"Hairlekiini Rinteenkulma","color":"#8b5cf6"},{"slug":"ekman-remontti-ja-maalaus-oy","name":"Ekman Remontti Ja Maalaus Oy","color":"#d97706"},{"slug":"skinbeauty-esteettinen-klinikka","name":"Skinbeauty Esteettinen Klinikka","color":"#db2777"},{"slug":"kuntomaailma","name":"Kuntomaailma","color":"#6366f1"},{"slug":"passikuva-oulu","name":"Passikuva Oulu","color":"#6366f1"},{"slug":"remontti-turku-decotek","name":"Remontti Turku Decotek","color":"#d97706"},{"slug":"m-m-kuntotalo-kupittaa","name":"M M Kuntotalo Kupittaa","color":"#6366f1"},{"slug":"studio-eveliisa","name":"Studio Eveliisa","color":"#db2777"},{"slug":"profil-spa","name":"Profil Spa","color":"#db2777"},{"slug":"rpjm-rakennuspalvelut-oy","name":"Rpjm Rakennuspalvelut Oy","color":"#db2777"},{"slug":"kampaamo-the-place","name":"Kampaamo The Place","color":"#8b5cf6"},{"slug":"ravintola-crecian","name":"Ravintola Crecian","color":"#b91c1c"},{"slug":"juurussuon-autohuolto-oy","name":"Juurussuon Autohuolto Oy","color":"#2563eb"},{"slug":"lounas-manhattan-oy","name":"Lounas Manhattan Oy","color":"#b91c1c"},{"slug":"remonttilux-oy","name":"Remonttilux Oy","color":"#d97706"},{"slug":"katin-kosmetik-oy","name":"Katin Kosmetik Oy","color":"#6366f1"},{"slug":"ad-hs-autopalvelu","name":"Ad Hs Autopalvelu","color":"#2563eb"},{"slug":"studio-brahe","name":"Studio Brahe","color":"#db2777"},{"slug":"autokorjaamo-emil","name":"Autokorjaamo Emil","color":"#2563eb"},{"slug":"metsalan-autohuolto-oy","name":"Metsalan Autohuolto Oy","color":"#2563eb"},{"slug":"laattabest-oy","name":"Laattabest Oy","color":"#6366f1"},{"slug":"kauneushoitola-hetkesi","name":"Kauneushoitola Hetkesi","color":"#db2777"},{"slug":"ravintola-puistola","name":"Ravintola Puistola","color":"#b91c1c"},{"slug":"panini","name":"Panini","color":"#6366f1"},{"slug":"kauneushoitola-adelia","name":"Kauneushoitola Adelia","color":"#db2777"},{"slug":"flow-tattoo-helsinki","name":"Flow Tattoo Helsinki","color":"#6366f1"},{"slug":"parturi-kampaamo-mari-leino","name":"Parturi Kampaamo Mari Leino","color":"#8b5cf6"},{"slug":"motonet-korjaamo-helsinki-roihupelto","name":"Motonet Korjaamo Helsinki Roihupelto","color":"#2563eb"},{"slug":"remonttipalvelu-tolamo-oy","name":"Remonttipalvelu Tolamo Oy","color":"#d97706"},{"slug":"ravintola-tampella","name":"Ravintola Tampella","color":"#b91c1c"},{"slug":"hoitola-tahtiolo-oy","name":"Hoitola Tahtiolo Oy","color":"#db2777"},{"slug":"ravintola-uleaborg","name":"Ravintola Uleaborg","color":"#b91c1c"},{"slug":"remonttipalvelu-andeco","name":"Remonttipalvelu Andeco","color":"#d97706"},{"slug":"rakennustyo-group-oy","name":"Rakennustyo Group Oy","color":"#d97706"},{"slug":"ravintola-sagarmatha","name":"Ravintola Sagarmatha","color":"#b91c1c"},{"slug":"parturi-kampaamo-masculin","name":"Parturi Kampaamo Masculin","color":"#8b5cf6"},{"slug":"pizzeria-dennis","name":"Pizzeria Dennis","color":"#b91c1c"},{"slug":"safiirisi","name":"Safiirisi","color":"#6366f1"},{"slug":"hiushuone-passion","name":"Hiushuone Passion","color":"#6366f1"},{"slug":"parturi-kampaamo-marika-anttila","name":"Parturi Kampaamo Marika Anttila","color":"#8b5cf6"},{"slug":"kampaamo-joki","name":"Kampaamo Joki","color":"#8b5cf6"},{"slug":"caverna","name":"Caverna","color":"#6366f1"},{"slug":"remonttipalvelu-pekka-e-manninen","name":"Remonttipalvelu Pekka E Manninen","color":"#d97706"},{"slug":"jumiton-oy","name":"Jumiton Oy","color":"#6366f1"},{"slug":"remontti-arkko-oy","name":"Remontti Arkko Oy","color":"#d97706"},{"slug":"remontti-nummi-oy","name":"Remontti Nummi Oy","color":"#d97706"},{"slug":"star-image-passikuva-tampere","name":"Star Image Passikuva Tampere","color":"#6366f1"},{"slug":"laura-maunu-photography","name":"Laura Maunu Photography","color":"#6366f1"},{"slug":"kauneushoitola-kauniselama","name":"Kauneushoitola Kauniselama","color":"#db2777"},{"slug":"huolto-lasse","name":"Huolto Lasse","color":"#2563eb"},{"slug":"parturi-kampaamo-kristal","name":"Parturi Kampaamo Kristal","color":"#8b5cf6"},{"slug":"bx-logistics-oy","name":"Bx Logistics Oy","color":"#6366f1"},{"slug":"helsingin-fysioterapiaklinikka-oy","name":"Helsingin Fysioterapiaklinikka Oy","color":"#059669"},{"slug":"rakennuspalvelu-rantonen-oy","name":"Rakennuspalvelu Rantonen Oy","color":"#db2777"},{"slug":"kauneushoitola-luonnonlumo","name":"Kauneushoitola Luonnonlumo","color":"#db2777"},{"slug":"ravintola-vintero","name":"Ravintola Vintero","color":"#b91c1c"},{"slug":"helsingin-kylpyhuoneremontti-oy","name":"Helsingin Kylpyhuoneremontti Oy","color":"#d97706"},{"slug":"qala-rakennus-oy","name":"Qala Rakennus Oy","color":"#d97706"},{"slug":"onni-nokkosmaki-hieroja","name":"Onni Nokkosmaki Hieroja","color":"#6366f1"},{"slug":"paradise-tattoo-piercing","name":"Paradise Tattoo Piercing","color":"#6366f1"},{"slug":"helsingin-apumiehet-oy","name":"Helsingin Apumiehet Oy","color":"#6366f1"},{"slug":"parturi-kampaamo-milla-einola","name":"Parturi Kampaamo Milla Einola","color":"#8b5cf6"},{"slug":"ravintola-ohranjyva","name":"Ravintola Ohranjyva","color":"#b91c1c"},{"slug":"kehonhuoltajat-espoo","name":"Kehonhuoltajat Espoo","color":"#6366f1"},{"slug":"kauneushoitola-haave","name":"Kauneushoitola Haave","color":"#db2777"},{"slug":"studio-nordic-sense","name":"Studio Nordic Sense","color":"#db2777"},{"slug":"airu-remontit-oy","name":"Airu Remontit Oy","color":"#6366f1"},{"slug":"panimoravintola-koulu","name":"Panimoravintola Koulu","color":"#b91c1c"},{"slug":"ykkos-kylppari","name":"Ykkos Kylppari","color":"#6366f1"},{"slug":"bjornholm-services-haapalehto","name":"Bjornholm Services Haapalehto","color":"#6366f1"},{"slug":"tommin-autohuolto","name":"Tommin Autohuolto","color":"#2563eb"},{"slug":"kauneussalonki-oulu","name":"Kauneussalonki Oulu","color":"#db2777"},{"slug":"ravintola-base","name":"Ravintola Base","color":"#b91c1c"},{"slug":"ebeling-hammaslaakarit","name":"Ebeling Hammaslaakarit","color":"#059669"},{"slug":"valokuvaamo-kuvamaija","name":"Valokuvaamo Kuvamaija","color":"#6366f1"},{"slug":"autohuolto-tampere","name":"Autohuolto Tampere","color":"#2563eb"},{"slug":"vuokrastudio-tampere","name":"Vuokrastudio Tampere","color":"#db2777"},{"slug":"roots-kitchen","name":"Roots Kitchen","color":"#b91c1c"},{"slug":"beauty-boutique","name":"Beauty Boutique","color":"#db2777"},{"slug":"motonet-korjaamo-roihupelto","name":"Motonet Korjaamo Roihupelto","color":"#2563eb"},{"slug":"hammaslaakarikeskus-elegant","name":"Hammaslaakarikeskus Elegant","color":"#059669"},{"slug":"hovigym","name":"Hovigym","color":"#059669"},{"slug":"parturi-kampaamo-liike","name":"Parturi Kampaamo Liike","color":"#8b5cf6"},{"slug":"gasellin-hammaslaakarit","name":"Gasellin Hammaslaakarit","color":"#059669"},{"slug":"gymholvi-oy","name":"Gymholvi Oy","color":"#059669"},{"slug":"rakennuspalvelu-rajaduo-oy","name":"Rakennuspalvelu Rajaduo Oy","color":"#db2777"},{"slug":"ravintola-oulun-otava-oy","name":"Ravintola Oulun Otava Oy","color":"#b91c1c"},{"slug":"parturi-kampaamo-punatukka","name":"Parturi Kampaamo Punatukka","color":"#8b5cf6"},{"slug":"pintaverstas","name":"Pintaverstas","color":"#6366f1"},{"slug":"ikser-kuljetus-tmi","name":"Ikser Kuljetus TMI","color":"#6366f1"},{"slug":"olutravintola-pikkulintu","name":"Olutravintola Pikkulintu","color":"#b91c1c"},{"slug":"valkea-hammas","name":"Valkea Hammas","color":"#059669"},{"slug":"keza-beauty","name":"Keza Beauty","color":"#db2777"},{"slug":"ravintola-amigo","name":"Ravintola Amigo","color":"#b91c1c"},{"slug":"tiger-taksi","name":"Tiger Taksi","color":"#6366f1"},{"slug":"car-clinic-oy","name":"Car Clinic Oy","color":"#2563eb"},{"slug":"parturi-kampaamo-taika","name":"Parturi Kampaamo Taika","color":"#8b5cf6"},{"slug":"ravintola-freja","name":"Ravintola Freja","color":"#b91c1c"},{"slug":"myyrmaen-hammaslaakariasema","name":"Myyrmaen Hammaslaakariasema","color":"#059669"},{"slug":"mia-pham-beauty-nails","name":"Mia Pham Beauty Nails","color":"#db2777"},{"slug":"lam-ravintola","name":"Lam Ravintola","color":"#b91c1c"},{"slug":"atoy-autohuolto-oriketo","name":"Atoy Autohuolto Oriketo","color":"#2563eb"},{"slug":"priimatyo-oy","name":"Priimatyo Oy","color":"#6366f1"},{"slug":"spice-sanctuary","name":"Spice Sanctuary","color":"#b91c1c"},{"slug":"von-dents","name":"Von Dents","color":"#6366f1"},{"slug":"studio-suvi-roiko","name":"Studio Suvi Roiko","color":"#db2777"},{"slug":"kakola-tattoo","name":"Kakola Tattoo","color":"#6366f1"},{"slug":"koulutettu-hieroja-karoliina-heimonen","name":"Koulutettu Hieroja Karoliina Heimonen","color":"#6366f1"},{"slug":"autohuolto-jeki","name":"Autohuolto Jeki","color":"#2563eb"},{"slug":"z-autokorjaamo","name":"Z Autokorjaamo","color":"#2563eb"},{"slug":"prof-hair-design-jyvaskyla","name":"Prof Hair Design Jyvaskyla","color":"#8b5cf6"},{"slug":"turun-autokorjaamo-oy","name":"Turun Autokorjaamo Oy","color":"#2563eb"},{"slug":"kuntokeskus-donna-forte-naisille","name":"Kuntokeskus Donna Forte Naisille","color":"#6366f1"},{"slug":"tattoo-mesta","name":"Tattoo Mesta","color":"#6366f1"},{"slug":"ita-helsingin-autokorjaamo-oy","name":"Ita Helsingin Autokorjaamo Oy","color":"#2563eb"},{"slug":"permana-ink","name":"Permana Ink","color":"#6366f1"},{"slug":"rakennusliike-hjulberg-oy","name":"Rakennusliike Hjulberg Oy","color":"#d97706"},{"slug":"kauneus-ja-hyvinvointikeskus-tampere","name":"Kauneus Ja Hyvinvointikeskus Tampere","color":"#db2777"},{"slug":"kauneushoitola-pioni","name":"Kauneushoitola Pioni","color":"#db2777"},{"slug":"ravintola-elite","name":"Ravintola Elite","color":"#b91c1c"},{"slug":"lempaalan-rakentajat-oy","name":"Lempaalan Rakentajat Oy","color":"#d97706"},{"slug":"vatanen-consulting","name":"Vatanen Consulting","color":"#6366f1"},{"slug":"muukkonen-makela","name":"Muukkonen Makela","color":"#6366f1"},{"slug":"sokos-hyva-olo-kauneushoitola","name":"Sokos Hyva Olo Kauneushoitola","color":"#db2777"},{"slug":"hiustalo-keljo","name":"Hiustalo Keljo","color":"#8b5cf6"},{"slug":"ihelp-autokorjaamo","name":"Ihelp Autokorjaamo","color":"#2563eb"},{"slug":"thai-hieronta-swatdee","name":"Thai Hieronta Swatdee","color":"#059669"},{"slug":"ad-autokorjaamo-m3-auto","name":"Ad Autokorjaamo M3 Auto","color":"#2563eb"},{"slug":"suutarilan-ad-autohuolto","name":"Suutarilan Ad Autohuolto","color":"#2563eb"},{"slug":"hills-dumplings","name":"Hills Dumplings","color":"#6366f1"},{"slug":"parturi-kampaamo-paris","name":"Parturi Kampaamo Paris","color":"#8b5cf6"},{"slug":"kotiparturi-raija-sillanpaa","name":"Kotiparturi Raija Sillanpaa","color":"#8b5cf6"},{"slug":"turun-kauneushoitola-spa-shop","name":"Turun Kauneushoitola Spa Shop","color":"#db2777"},{"slug":"hammasklinikka-espa","name":"Hammasklinikka Espa","color":"#db2777"},{"slug":"atelier-nyblin-valokuvaamo","name":"Atelier Nyblin Valokuvaamo","color":"#6366f1"},{"slug":"rakennustyo-toni-pajunen","name":"Rakennustyo Toni Pajunen","color":"#d97706"},{"slug":"autopit-koskelo","name":"Autopit Koskelo","color":"#2563eb"},{"slug":"la-familia-tattoo-kuopio","name":"La Familia Tattoo Kuopio","color":"#6366f1"},{"slug":"tmi-nina-niemela","name":"Tmi Nina Niemela","color":"#6366f1"},{"slug":"munkkiniemen-rakennuspalvelu-ky","name":"Munkkiniemen Rakennuspalvelu Ky","color":"#db2777"},{"slug":"hyvat-remontit","name":"Hyvat Remontit","color":"#6366f1"},{"slug":"cafe-pispala","name":"Cafe Pispala","color":"#b91c1c"},{"slug":"parturikampaamo-savel","name":"Parturikampaamo Savel","color":"#8b5cf6"},{"slug":"bjornholm-services-oy-haapalehto","name":"Bjornholm Services Oy Haapalehto","color":"#6366f1"},{"slug":"hammaslaakari-pia-malinen-oy","name":"Hammaslaakari Pia Malinen Oy","color":"#059669"},{"slug":"remontti-turku-oy","name":"Remontti Turku Oy","color":"#d97706"},{"slug":"ravintola-tiiliholvi","name":"Ravintola Tiiliholvi","color":"#b91c1c"},{"slug":"marko-kuljetus","name":"Marko Kuljetus","color":"#6366f1"},{"slug":"werso-lahti","name":"Werso Lahti","color":"#6366f1"},{"slug":"bella-photo-valokuvaaja-salla-klemettila","name":"Bella Photo Valokuvaaja Salla Klemettila","color":"#6366f1"},{"slug":"mia-beauty","name":"Mia Beauty","color":"#db2777"},{"slug":"ravintola-evin","name":"Ravintola Evin","color":"#b91c1c"},{"slug":"nrr-palvelut","name":"Nrr Palvelut","color":"#6366f1"},{"slug":"passikuva-turku-star-image","name":"Passikuva Turku Star Image","color":"#6366f1"},{"slug":"axis-fysio","name":"Axis Fysio","color":"#059669"},{"slug":"kuvatilaukset","name":"Kuvatilaukset","color":"#6366f1"},{"slug":"kauneushoitola-ihanainen","name":"Kauneushoitola Ihanainen","color":"#db2777"},{"slug":"powerhouse-gym-tampere","name":"Powerhouse Gym Tampere","color":"#059669"},{"slug":"atoy-autohuolto-herttoniemi","name":"Atoy Autohuolto Herttoniemi","color":"#2563eb"},{"slug":"sweet-lemon-restaurant-cafe","name":"Sweet Lemon Restaurant Cafe","color":"#b91c1c"},{"slug":"itavaylan-hammaslaakarit","name":"Itavaylan Hammaslaakarit","color":"#059669"},{"slug":"turun-fysiokulma","name":"Turun Fysiokulma","color":"#059669"},{"slug":"ravintola-kipina","name":"Ravintola Kipina","color":"#b91c1c"},{"slug":"motoex-oy","name":"Motoex Oy","color":"#6366f1"},{"slug":"tampereen-kauneushoitola","name":"Tampereen Kauneushoitola","color":"#db2777"},{"slug":"uudistava-oy","name":"Uudistava Oy","color":"#6366f1"},{"slug":"hiustalo-karisto","name":"Hiustalo Karisto","color":"#8b5cf6"},{"slug":"hairlekiini-lahti","name":"Hairlekiini Lahti","color":"#8b5cf6"},{"slug":"do-hair","name":"Do Hair","color":"#8b5cf6"},{"slug":"atoy-autohuolto-espoonlahti","name":"Atoy Autohuolto Espoonlahti","color":"#2563eb"},{"slug":"hairlekiini-puuvilla","name":"Hairlekiini Puuvilla","color":"#8b5cf6"},{"slug":"hymylle-hammaslaakaripalvelut","name":"Hymylle Hammaslaakaripalvelut","color":"#059669"},{"slug":"studio-31-oy","name":"Studio 31 Oy","color":"#db2777"},{"slug":"kintaro-tattoo","name":"Kintaro Tattoo","color":"#6366f1"},{"slug":"jokivari-oy-kuopio","name":"Jokivari Oy Kuopio","color":"#6366f1"},{"slug":"carhelp-espoo","name":"Carhelp Espoo","color":"#2563eb"},{"slug":"hoitola-seize","name":"Hoitola Seize","color":"#db2777"},{"slug":"remontti-tampere","name":"Remontti Tampere","color":"#d97706"},{"slug":"sisustustyo-rajala","name":"Sisustustyo Rajala","color":"#6366f1"},{"slug":"ravintola-lavida","name":"Ravintola Lavida","color":"#b91c1c"},{"slug":"winebar-paljetti-oy","name":"Winebar Paljetti Oy","color":"#6366f1"},{"slug":"parturi-kampaamo-flame","name":"Parturi Kampaamo Flame","color":"#8b5cf6"},{"slug":"kuntosali-kuopio-gym-99","name":"Kuntosali Kuopio Gym 99","color":"#059669"},{"slug":"luckyaki-s-full-throttle-shop","name":"Luckyaki S Full Throttle Shop","color":"#6366f1"},{"slug":"nn-beauty-clinic","name":"Nn Beauty Clinic","color":"#db2777"},{"slug":"jt-fysio","name":"Jt Fysio","color":"#059669"},{"slug":"buka-beauty-salon","name":"Buka Beauty Salon","color":"#db2777"},{"slug":"nemo-kylpyhuoneremontit-oy","name":"Nemo Kylpyhuoneremontit Oy","color":"#6366f1"},{"slug":"kt-saneeraus-oy","name":"Kt Saneeraus Oy","color":"#6366f1"},{"slug":"ravintola-nooa","name":"Ravintola Nooa","color":"#b91c1c"},{"slug":"tunnin-kuva-oulu","name":"Tunnin Kuva Oulu","color":"#6366f1"},{"slug":"salon-mikael","name":"Salon Mikael","color":"#db2777"},{"slug":"studio-jk-oy","name":"Studio Jk Oy","color":"#db2777"},{"slug":"liikunta-ja-fysiostudio-tempo","name":"Liikunta Ja Fysiostudio Tempo","color":"#db2777"},{"slug":"herttoniemen-autokorjaamo","name":"Herttoniemen Autokorjaamo","color":"#2563eb"},{"slug":"test-restaurant-zurich","name":"Test Restaurant Zurich","color":"#b91c1c"},{"slug":"hammasklinikka-dentori","name":"Hammasklinikka Dentori","color":"#059669"},{"slug":"remontti-fix-oy","name":"Remontti Fix Oy","color":"#d97706"},{"slug":"exuviance-ihonhoito","name":"Exuviance Ihonhoito","color":"#6366f1"},{"slug":"isecon-oy","name":"Isecon Oy","color":"#6366f1"},{"slug":"atoy-autohuolto-tikkurila","name":"Atoy Autohuolto Tikkurila","color":"#2563eb"},{"slug":"esmile-hammasklinikka","name":"Esmile Hammasklinikka","color":"#059669"},{"slug":"soffe-nails","name":"Soffe Nails","color":"#db2777"},{"slug":"bella-plaza-kauneushoitola","name":"Bella Plaza Kauneushoitola","color":"#db2777"},{"slug":"kuntokeskus-pyramidi-keskusta","name":"Kuntokeskus Pyramidi Keskusta","color":"#6366f1"},{"slug":"p-p-fitness-center","name":"P P Fitness Center","color":"#6366f1"},{"slug":"hierojasi-siru","name":"Hierojasi Siru","color":"#6366f1"},{"slug":"hairlekiini-hansa","name":"Hairlekiini Hansa","color":"#8b5cf6"},{"slug":"ravintola-basso","name":"Ravintola Basso","color":"#b91c1c"},{"slug":"kauneushoitola-lempea-hetkesi","name":"Kauneushoitola Lempea Hetkesi","color":"#db2777"},{"slug":"teknologiakylan-hammaslaakarit","name":"Teknologiakylan Hammaslaakarit","color":"#059669"},{"slug":"autokorjaamo-carmaster","name":"Autokorjaamo Carmaster","color":"#2563eb"},{"slug":"undoink-jyvaskyla","name":"Undoink Jyvaskyla","color":"#6366f1"},{"slug":"telcar-oy","name":"Telcar Oy","color":"#2563eb"},{"slug":"autokorjaamo-highwey","name":"Autokorjaamo Highwey","color":"#2563eb"},{"slug":"carclinic","name":"Carclinic","color":"#2563eb"},{"slug":"rustholli-remontit-oy","name":"Rustholli Remontit Oy","color":"#6366f1"},{"slug":"autokorjaamo-h-j-vepsalainen-oy","name":"Autokorjaamo H J Vepsalainen Oy","color":"#2563eb"},{"slug":"valokuvaaja-hilja-mustonen","name":"Valokuvaaja Hilja Mustonen","color":"#6366f1"},{"slug":"hair-statement","name":"Hair Statement","color":"#8b5cf6"},{"slug":"hieronta-kehonhuolto-paivi-lukkarinen","name":"Hieronta Kehonhuolto Paivi Lukkarinen","color":"#2563eb"},{"slug":"mekon-autohuoltotalo-oy","name":"Mekon Autohuoltotalo Oy","color":"#2563eb"},{"slug":"pieni-kyla-kosmetologi","name":"Pieni Kyla Kosmetologi","color":"#6366f1"},{"slug":"dentti-oy","name":"Dentti Oy","color":"#6366f1"},{"slug":"remontti-hujanen","name":"Remontti Hujanen","color":"#d97706"},{"slug":"ravintola-toppari","name":"Ravintola Toppari","color":"#b91c1c"},{"slug":"ha-fix-oy","name":"Ha Fix Oy","color":"#6366f1"},{"slug":"koulukadun-hymy","name":"Koulukadun Hymy","color":"#6366f1"},{"slug":"ravintola-pokkinen","name":"Ravintola Pokkinen","color":"#b91c1c"},{"slug":"kiuru-tattoo-studio","name":"Kiuru Tattoo Studio","color":"#db2777"},{"slug":"passikuva-helsinki","name":"Passikuva Helsinki","color":"#6366f1"},{"slug":"ravintola-haikaranpesa","name":"Ravintola Haikaranpesa","color":"#b91c1c"},{"slug":"orikedon-autohuolto","name":"Orikedon Autohuolto","color":"#2563eb"},{"slug":"voutilan-autohuolto","name":"Voutilan Autohuolto","color":"#2563eb"},{"slug":"replykit","name":"Replykit","color":"#6366f1"},{"slug":"ravintola-maku","name":"Ravintola Maku","color":"#b91c1c"},{"slug":"k-s-ykstuuma-oy","name":"K S Ykstuuma Oy","color":"#6366f1"},{"slug":"fiksi-group-oy","name":"Fiksi Group Oy","color":"#6366f1"},{"slug":"vik-rakennus-oy","name":"Vik Rakennus Oy","color":"#d97706"},{"slug":"ravintola-mami","name":"Ravintola Mami","color":"#b91c1c"},{"slug":"zen-herbal-spa-oy","name":"Zen Herbal Spa Oy","color":"#db2777"},{"slug":"xl-huolto-oulu","name":"Xl Huolto Oulu","color":"#2563eb"},{"slug":"kauneushoitola-adelin","name":"Kauneushoitola Adelin","color":"#db2777"},{"slug":"kauneudella","name":"Kauneudella","color":"#db2777"},{"slug":"renofix-oy","name":"Renofix Oy","color":"#6366f1"},{"slug":"hiustalo-pori-mikkola","name":"Hiustalo Pori Mikkola","color":"#8b5cf6"},{"slug":"flake-tattoo","name":"Flake Tattoo","color":"#6366f1"},{"slug":"raksaliidit","name":"Raksaliidit","color":"#6366f1"},{"slug":"parturi-kampaamo-aurora","name":"Parturi Kampaamo Aurora","color":"#8b5cf6"},{"slug":"he-fysio","name":"He Fysio","color":"#059669"},{"slug":"valokuvaamo-spottikuva","name":"Valokuvaamo Spottikuva","color":"#6366f1"},{"slug":"ravintola-rioni","name":"Ravintola Rioni","color":"#b91c1c"},{"slug":"parturi-kampaamo-v-i-p","name":"Parturi Kampaamo V I P","color":"#8b5cf6"},{"slug":"handyman-remontti","name":"Handyman Remontti","color":"#d97706"},{"slug":"kampaamo-team","name":"Kampaamo Team","color":"#8b5cf6"},{"slug":"viikin-autohuolto-oy","name":"Viikin Autohuolto Oy","color":"#2563eb"},{"slug":"megadent-oy","name":"Megadent Oy","color":"#6366f1"},{"slug":"romeo-autokorjaamo","name":"Romeo Autokorjaamo","color":"#2563eb"},{"slug":"hammaslaakariasema-andante","name":"Hammaslaakariasema Andante","color":"#059669"},{"slug":"tino-s-tattoo","name":"Tino S Tattoo","color":"#6366f1"},{"slug":"star-image-passikuva-kuopio","name":"Star Image Passikuva Kuopio","color":"#6366f1"},{"slug":"esencias-beauty-sal-n","name":"Esencias Beauty Sal N","color":"#db2777"},{"slug":"rakennus-kivela-oy","name":"Rakennus Kivela Oy","color":"#d97706"},{"slug":"kauneushoitola-marita-koskinen","name":"Kauneushoitola Marita Koskinen","color":"#db2777"},{"slug":"rakennuspalvelut-h-hellsten-oy","name":"Rakennuspalvelut H Hellsten Oy","color":"#db2777"},{"slug":"coriander-restaurant","name":"Coriander Restaurant","color":"#b91c1c"},{"slug":"mesaani-kiinteistot-oy","name":"Mesaani Kiinteistot Oy","color":"#d97706"},{"slug":"pirkanmaan-piensaneeraus","name":"Pirkanmaan Piensaneeraus","color":"#6366f1"},{"slug":"unikkoremontit","name":"Unikkoremontit","color":"#6366f1"},{"slug":"toolo-gym","name":"Toolo Gym","color":"#059669"},{"slug":"rakennustyo-r-laakso-oy","name":"Rakennustyo R Laakso Oy","color":"#d97706"},{"slug":"star-image-passikuva-jyvaskyla","name":"Star Image Passikuva Jyvaskyla","color":"#6366f1"},{"slug":"evo-autokorjaamo","name":"Evo Autokorjaamo","color":"#2563eb"},{"slug":"turun-tukikohta","name":"Turun Tukikohta","color":"#6366f1"},{"slug":"monile-design-oy","name":"Monile Design Oy","color":"#6366f1"},{"slug":"simply-tattoo","name":"Simply Tattoo","color":"#6366f1"},{"slug":"paja-instruments","name":"Paja Instruments","color":"#6366f1"},{"slug":"herttoniemen-rakennuspalvelu-oy","name":"Herttoniemen Rakennuspalvelu Oy","color":"#db2777"},{"slug":"os-motion-oy","name":"Os Motion Oy","color":"#6366f1"},{"slug":"huoneistoremontit-a-matilainen-oy","name":"Huoneistoremontit A Matilainen Oy","color":"#6366f1"},{"slug":"jh-remonttipalvelut","name":"Jh Remonttipalvelut","color":"#d97706"},{"slug":"turun-tehoauto-oy","name":"Turun Tehoauto Oy","color":"#2563eb"},{"slug":"kauneus-ja-terveyshoitola-corallia","name":"Kauneus Ja Terveyshoitola Corallia","color":"#db2777"},{"slug":"foto-antti","name":"Foto Antti","color":"#6366f1"},{"slug":"munkkiniemen-remonttiapu-oy","name":"Munkkiniemen Remonttiapu Oy","color":"#d97706"},{"slug":"hairlekiini-kuopio-aapeli","name":"Hairlekiini Kuopio Aapeli","color":"#8b5cf6"},{"slug":"kauneusamelie","name":"Kauneusamelie","color":"#db2777"},{"slug":"laaturakenne-pro-oy","name":"Laaturakenne Pro Oy","color":"#d97706"},{"slug":"hairlekiini-kuopio-minna","name":"Hairlekiini Kuopio Minna","color":"#8b5cf6"},{"slug":"lokal-autokorjaamo","name":"Lokal Autokorjaamo","color":"#2563eb"},{"slug":"fit-puro","name":"Fit Puro","color":"#6366f1"},{"slug":"maalauspalvelu-laine-oy","name":"Maalauspalvelu Laine Oy","color":"#db2777"},{"slug":"koulukadun-hammaslaakarit","name":"Koulukadun Hammaslaakarit","color":"#059669"},{"slug":"motonet-korjaamo-oulu","name":"Motonet Korjaamo Oulu","color":"#2563eb"},{"slug":"hammasoskari","name":"Hammasoskari","color":"#059669"},{"slug":"hieroja-heikkinen","name":"Hieroja Heikkinen","color":"#6366f1"},{"slug":"nokkalan-majakka","name":"Nokkalan Majakka","color":"#6366f1"},{"slug":"motonet-korjaamo-vantaa","name":"Motonet Korjaamo Vantaa","color":"#2563eb"},{"slug":"fysio-r","name":"Fysio R","color":"#059669"},{"slug":"hieroja-anna-pirttiniemi","name":"Hieroja Anna Pirttiniemi","color":"#6366f1"},{"slug":"classic-gym","name":"Classic Gym","color":"#059669"},{"slug":"villa-lilla","name":"Villa Lilla","color":"#6366f1"},{"slug":"m-b-autokorjaamo-oy","name":"M B Autokorjaamo Oy","color":"#2563eb"},{"slug":"kuntokeskus-positive","name":"Kuntokeskus Positive","color":"#6366f1"},{"slug":"ole-fit-oulu","name":"Ole Fit Oulu","color":"#6366f1"},{"slug":"mr-mrs-beautybar","name":"Mr Mrs Beautybar","color":"#db2777"},{"slug":"the-kampaamo-rovaniemi","name":"The Kampaamo Rovaniemi","color":"#8b5cf6"}];
+
+function categorize(slug) {
+  if (/ravintola|restaurant|kebab|pizz|lounas|cafe|baari|bistro|dining|sushi|wok|kitchen|grill|otava|sanctuary|manhattan|fred|bite|maku|liekki/.test(slug)) return 'ravintola';
+  if (/auto|car|motor|huolto/.test(slug)) return 'auto';
+  if (/beauty|kauneu|hoitola|salon|studio|nail|spa/.test(slug)) return 'beauty';
+  if (/parturi|kampaamo|hair|hiust/.test(slug)) return 'hair';
+  if (/raken|remontti|kiinteist/.test(slug)) return 'construction';
+  if (/hammas|fysio|hieronta|tervey|gym|dental/.test(slug)) return 'health';
+  return 'other';
+}
+
+const categorized = sites.map(s => ({...s, cat: categorize(s.slug)}));
+const counts = {};
+categorized.forEach(s => { counts[s.cat] = (counts[s.cat]||0) + 1; });
+document.getElementById('count-all').textContent = ' (' + sites.length + ')';
+Object.keys(counts).forEach(k => {
+  const el = document.getElementById('count-' + k);
+  if (el) el.textContent = ' (' + counts[k] + ')';
+});
+
+let currentFilter = 'all';
+const grid = document.getElementById('grid');
+
+function renderGrid(filter) {
+  const filtered = filter === 'all' ? categorized : categorized.filter(s => s.cat === filter);
+  // Show max 30 at a time for performance
+  const show = filtered.slice(0, 30);
+  grid.innerHTML = show.map(s => `
+    <a href="https://yassinfennir.github.io/${s.slug}/" target="_blank" class="portfolio-card reveal" data-cat="${s.cat}">
+      <div class="card-preview" style="background:linear-gradient(135deg,${s.color || '#0c0c15'},#06060b)">
+        <div style="font-size:3rem;font-weight:900;color:rgba(255,255,255,.1)">${s.name[0]}</div>
+        <div class="card-overlay"><span>Katso sivustoa</span></div>
+      </div>
+      <div class="card-info">
+        <h3>${s.name}</h3>
+        <div class="card-meta">
+          <span class="card-tag">${s.cat === 'ravintola' ? 'Ravintola' : s.cat === 'auto' ? 'Autokorjaamo' : s.cat === 'beauty' ? 'Kauneushoitola' : s.cat === 'hair' ? 'Parturi' : s.cat === 'construction' ? 'Rakentaminen' : s.cat === 'health' ? 'Terveys' : 'Yritys'}</span>
+        </div>
+      </div>
+    </a>
+  `).join('');
+  if (filtered.length > 30) {
+    grid.innerHTML += '<div style="grid-column:1/-1;text-align:center;padding:32px;color:var(--muted)">+ ' + (filtered.length - 30) + ' lisää sivustoa</div>';
+  }
+  // Re-observe reveals
+  document.querySelectorAll('.portfolio-card.reveal').forEach(el => observer.observe(el));
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderGrid(currentFilter);
+  });
+});
+
+const observer = new IntersectionObserver(e => {
+  e.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+}, {threshold: .1});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('preloader').classList.add('done'), 800);
+  renderGrid('all');
+});
+</script>
+</body>
+</html>
